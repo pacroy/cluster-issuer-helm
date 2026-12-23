@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["http01", "dns01"]
+        },
+        "dns01": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "azureDNS"],
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": ["azureDNS"]
+            },
+            "azureDNS": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "subscriptionID",
+                "tenantID",
+                "clientID",
+                "resourceGroupName",
+                "hostedZoneName",
+                "clientSecretSecretRef"
+              ],
+              "properties": {
+                "subscriptionID": { "type": "string", "minLength": 1 },
+                "tenantID": { "type": "string", "minLength": 1 },
+                "clientID": { "type": "string", "minLength": 1 },
+                "resourceGroupName": { "type": "string", "minLength": 1 },
+                "hostedZoneName": { "type": "string", "minLength": 1 },
+                "environment": { "type": "string", "minLength": 1 },
+                "clientSecretSecretRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "key"],
+                  "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "key": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "dns01" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["dns01"] },
+          "else": { "not": { "required": ["dns01"] } }
+        }
+      ]
+    }
+  }
+}

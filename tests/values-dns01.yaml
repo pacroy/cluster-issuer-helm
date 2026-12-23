@@ -1,0 +1,14 @@
+email: youremail@domain.com
+solver:
+  type: dns01
+  dns01:
+    provider: azureDNS
+    azureDNS:
+      subscriptionID: subscription-id
+      tenantID: tenant-id
+      clientID: client-id
+      resourceGroupName: dns-resource-group
+      hostedZoneName: example.com
+      clientSecretSecretRef:
+        name: azuredns-config
+        key: client-secret
