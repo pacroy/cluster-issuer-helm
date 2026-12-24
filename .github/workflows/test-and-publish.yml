@@ -6,12 +6,22 @@ on:
     branches: [main]
     paths:
       - 'templates/**'
+      - 'tests/**'
       - Chart.yaml
+      - values.yaml
+      - values-test.yaml
+      - values.schema.json
+      - .helmignore
   pull_request:
     branches: [main]
     paths:
       - 'templates/**'
+      - 'tests/**'
       - Chart.yaml
+      - values.yaml
+      - values-test.yaml
+      - values.schema.json
+      - .helmignore
 
 jobs:
   test:
@@ -21,10 +31,8 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
       - name: Test Chart
-        shell: bash
-        run: |
-          helm template test-release . \
-            --values values-test.yaml
+        shell: pwsh
+        run: ./tests/test-chart.ps1
       - name: Checkout Helm Repo
         uses: actions/checkout@v4
         with:
