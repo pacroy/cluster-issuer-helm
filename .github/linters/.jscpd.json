@@ -1,0 +1,11 @@
+{
+  "threshold": 0,
+  "reporters": ["consoleFull"],
+  "ignore": [
+    "**/__snapshots__/**",
+    "**/node_modules/**",
+    "**/tests/http01-expected.yaml",
+    "**/tests/dns01-expected.yaml"
+  ],
+  "absolute": true
+}
