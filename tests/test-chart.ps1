@@ -63,3 +63,6 @@ try {
 finally {
     Pop-Location
 }
+
+# The last expected Helm failure must not become the runner's exit code.
+$global:LASTEXITCODE = 0
